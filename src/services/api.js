@@ -10,4 +10,16 @@ async function getBooks() {
   return;
 }
 
-getBooks();
+// getBooks();
+
+async function getBookById(id) {
+  const response = await fetch(`${apiURL}/books/${id}`);
+
+  const data = await response.json();
+
+  console.log(data);
+
+  return;
+}
+
+getBookById(199);
