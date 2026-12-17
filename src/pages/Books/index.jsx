@@ -15,7 +15,7 @@ export default function Books() {
     async function loadBooks() {
       try {
         const data = await getBooks();
-        setBooks([]);
+        setBooks(data);
       } catch (error) {
         setErrorMessage(error.message);
       } finally {
