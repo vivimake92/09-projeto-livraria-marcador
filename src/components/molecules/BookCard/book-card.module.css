@@ -48,3 +48,9 @@
   border-radius: 6px;
   cursor: pointer;
 }
+
+.price {
+  font-size: 20px;
+  font-weight: 700;
+  color: #25705a;
+}
