@@ -1,8 +1,5 @@
 import { useEffect, useState } from "react";
 
-import styles from "./books.module.css";
-
-import BookCard from "../../components/molecules/BookCard";
 import { getBooks } from "../../services/api";
 import BookList from "../../components/organisms/BookList";
 
