@@ -3,8 +3,8 @@ import { useEffect, useState } from "react";
 import styles from "./books.module.css";
 
 import BookCard from "../../components/molecules/BookCard";
-
 import { getBooks } from "../../services/api";
+import BookList from "../../components/organisms/BookList";
 
 export default function Books() {
   const [books, setBooks] = useState([]);
@@ -15,7 +15,7 @@ export default function Books() {
     async function loadBooks() {
       try {
         const data = await getBooks();
-        setBooks(data);
+        setBooks([]);
       } catch (error) {
         setErrorMessage(error.message);
       } finally {
@@ -38,11 +38,7 @@ export default function Books() {
 
       {errorMessage != "" && <p>{errorMessage}</p>}
 
-      <ul>
-        {books.map((book) => (
-          <BookCard key={book.id} book={book} />
-        ))}
-      </ul>
+      {books.length > 0 && <BookList books={books} />}
     </section>
   );
 }
