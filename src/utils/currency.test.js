@@ -10,4 +10,8 @@ describe("formatCurrency", () => {
   test("Completa os centavos de um preço inteiro", () => {
     expect(formatCurrency(54)).toBe("R$ 54,00");
   });
+
+  test("Avisa quando o preço não veio", () => {
+    expect(formatCurrency(undefined)).toBe("Preço indisponível");
+  });
 });
