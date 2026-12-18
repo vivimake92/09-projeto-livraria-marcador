@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import { getBooks } from "../../services/api";
 import BookList from "../../components/organisms/BookList";
+import StatusMessage from "../../components/atoms/StatusMessage";
 
 export default function Books() {
   const [books, setBooks] = useState([]);
@@ -27,13 +28,15 @@ export default function Books() {
     <section>
       <h1>Livros</h1>
 
-      {isLoading ? (
-        <p>Carregando livros...</p>
-      ) : (
-        books.length == 0 && <p>Lista de livros vazia</p>
+      {isLoading && <StatusMessage>Carregando livros...</StatusMessage>}
+
+      {errorMessage != "" && (
+        <StatusMessage isError>{errorMessage}</StatusMessage>
       )}
 
-      {errorMessage != "" && <p>{errorMessage}</p>}
+      {!isLoading && errorMessage == "" && books.length == 0 && (
+        <StatusMessage>Lista de livros vazia</StatusMessage>
+      )}
 
       {books.length > 0 && <BookList books={books} />}
     </section>
